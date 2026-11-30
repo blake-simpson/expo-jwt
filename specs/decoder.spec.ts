@@ -96,9 +96,17 @@ describe('Decoder', () => {
       });
 
       it('returns the body if the key is null', () => {
-        const unverified = new Decoder(null);
+        const keyless = new Decoder(null);
 
-        expect(unverified.decodeAndVerify(token)).toEqual({ foo: 'bar' });
+        expect(keyless.decodeAndVerify(token)).toEqual({ foo: 'bar' });
+      });
+
+      it('throws SignatureInvalid if the key is null and the token is signed', () => {
+        const keyless = new Decoder(null);
+
+        expect(() => {
+          keyless.decodeAndVerify(generate({ foo: 'bar' }));
+        }).toThrow(new Errors.SignatureInvalid());
       });
     });
 

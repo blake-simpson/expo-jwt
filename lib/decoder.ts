@@ -16,15 +16,13 @@ import {
 
 type AlgorithmFunction = (typeof algorithms)['HS256'];
 
-let _key: EncodingKey;
-
 const parse = (encodedString: string) => {
   const safeEncodeString = urlSafeBase64ToBase64(encodedString);
   return JSON.parse(Base64.parse(safeEncodeString).toString(Utf8));
 };
 
-const sign = (body: string, algorithm: AlgorithmFunction) =>
-  urlEncodeBase64(algorithm(body, _key).toString(Base64));
+const sign = (body: string, algorithm: AlgorithmFunction, key: string) =>
+  urlEncodeBase64(algorithm(body, key).toString(Base64));
 
 class Decoder<T> {
   _header: JWTHeader;
@@ -32,9 +30,10 @@ class Decoder<T> {
   options: DecodingOptions;
   algorithm: 'none' | AlgorithmFunction;
   signature: string;
+  key: EncodingKey;
 
   constructor(key: EncodingKey) {
-    _key = key;
+    this.key = key;
   }
 
   set header(header: string) {
@@ -72,13 +71,17 @@ class Decoder<T> {
   }
 
   verifySignature(encodedHeader: string, encodedBody: string) {
-    if (this.algorithm === 'none') {
+    if (this.algorithm === 'none' && this.key === null) {
+      return true;
+    }
+
+    if (this.algorithm === 'none' || this.key === null) {
       throw new Errors.SignatureInvalid();
     }
 
     const signatureBody = `${encodedHeader}.${encodedBody}`;
 
-    if (this.signature !== sign(signatureBody, this.algorithm)) {
+    if (this.signature !== sign(signatureBody, this.algorithm, this.key)) {
       throw new Errors.SignatureInvalid();
     }
 
@@ -102,9 +105,7 @@ class Decoder<T> {
     this.signature = signature;
     this.algorithm = this.getAlgorithm();
 
-    if (_key !== null) {
-      this.verifySignature(encodedHeader, encodedBody);
-    }
+    this.verifySignature(encodedHeader, encodedBody);
     this.verifyClaims();
 
     return this._body;
