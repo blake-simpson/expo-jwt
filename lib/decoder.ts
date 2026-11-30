@@ -73,7 +73,7 @@ class Decoder<T> {
 
   verifySignature(encodedHeader: string, encodedBody: string) {
     if (this.algorithm === 'none') {
-      return true;
+      throw new Errors.SignatureInvalid();
     }
 
     const signatureBody = `${encodedHeader}.${encodedBody}`;
