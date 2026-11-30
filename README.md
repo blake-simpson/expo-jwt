@@ -63,6 +63,17 @@ JWT.decode(token, key);
 // => { foo: 'bar' }
 ```
 
+`decode` checks the signature when you pass a key. A token with `alg: none` has
+no signature, so `decode` throws `Invalid token signature` for it. To read a
+token without checking the signature, pass `null` as the key:
+
+```js
+JWT.decode(token, null);
+// => { foo: 'bar' }
+```
+
+Only do this when you do not need to trust what is in the token.
+
 ## TypeScript
 
 If you would like to take advantage of a typed `decode` object body, you may pass a generic:

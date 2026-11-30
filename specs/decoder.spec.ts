@@ -80,6 +80,28 @@ describe('Decoder', () => {
       });
     });
 
+    describe('unsigned tokens', () => {
+      const token = 'eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJmb28iOiJiYXIifQ.';
+
+      it('throws SignatureInvalid if a key is given', () => {
+        expect(() => {
+          decoder.decodeAndVerify(token);
+        }).toThrow(new Errors.SignatureInvalid());
+      });
+
+      it('throws SignatureInvalid if a key is given and the token has a signature', () => {
+        expect(() => {
+          decoder.decodeAndVerify(`${token}abc`);
+        }).toThrow(new Errors.SignatureInvalid());
+      });
+
+      it('returns the body if the key is null', () => {
+        const unverified = new Decoder(null);
+
+        expect(unverified.decodeAndVerify(token)).toEqual({ foo: 'bar' });
+      });
+    });
+
     describe('with generic types', () => {
       type TestBodyType = Record<string, number>;
 

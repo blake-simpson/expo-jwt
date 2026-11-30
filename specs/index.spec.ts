@@ -16,6 +16,7 @@ export const expectedTokens = {
 describe('JWT', () => {
   for (let algorithmType in expectedTokens) {
     let expectedToken = expectedTokens[algorithmType];
+    const decodeKey = algorithmType === 'NONE' ? null : key;
 
     it(`can successfully encode and decode a token for algorithm ${algorithmType}`, () => {
       const body = { foo: 'bar' };
@@ -24,14 +25,14 @@ describe('JWT', () => {
 
       expect(encoded).toEqual(expectedToken);
 
-      const decoded = JWT.decode(encoded, key);
+      const decoded = JWT.decode(encoded, decodeKey);
 
       expect(decoded).toEqual(body);
     });
 
     it(`can successfully decode a body without knowing the algorithm for ${algorithmType}`, () => {
       const body = { foo: 'bar' };
-      const decodedBody = JWT.decode(expectedToken, key);
+      const decodedBody = JWT.decode(expectedToken, decodeKey);
 
       expect(decodedBody).toEqual(body);
     });
