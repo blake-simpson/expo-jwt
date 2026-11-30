@@ -1,4 +1,4 @@
-# expo-jwt [![Build Status](https://app.travis-ci.com/blake-simpson/expo-jwt.svg?branch=master)](https://app.travis-ci.com/blake-simpson/expo-jwt)
+# expo-jwt [![CI](https://github.com/blake-simpson/expo-jwt/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/blake-simpson/expo-jwt/actions/workflows/ci.yml)
 
 A library for encoding or decoding JSON Web Tokens (JWT) in an Expo based React
 Native project.
