@@ -77,6 +77,41 @@ JWT.decode(unsignedToken, null);
 
 Anyone can write an `alg: none` token, so do not trust what is in one.
 
+### Errors
+
+`encode` and `decode` throw an error when something is wrong. Each one has its
+own class, so you can check which one you got:
+
+```js
+import JWT, { TokenExpired } from 'expo-jwt';
+
+try {
+  JWT.decode(token, key);
+} catch (error) {
+  if (error instanceof TokenExpired) {
+    // Ask the user to sign in again
+  }
+}
+```
+
+| Error                   | Thrown when                                              |
+|-------------------------|----------------------------------------------------------|
+| `InvalidStructure`      | The token has no header or no body                       |
+| `InvalidHeader`         | The header can't be read                                 |
+| `InvalidBody`           | The body can't be read                                   |
+| `AlgorithmMissing`      | The header has no `alg`                                  |
+| `AlgorithmNotSupported` | The algorithm isn't supported, in `encode` or `decode`   |
+| `SignatureInvalid`      | The signature is wrong, or the key doesn't fit the token |
+| `TokenExpired`          | `exp` is in the past                                     |
+| `ImmatureSignature`     | `nbf` is in the future                                   |
+| `IssuedAtInvalid`       | `iat` is in the future                                   |
+| `InvalidSubject`        | `sub` isn't the one you passed to `decode`               |
+| `InvalidIssuer`         | `iss` isn't the one you passed to `decode`               |
+| `InvalidAudience`       | `aud` isn't the one you passed to `decode`               |
+
+The checks on `exp`, `nbf` and `iat` allow for [`timeSkew`](#time-skew) if you set
+it.
+
 ## TypeScript
 
 If you would like to take advantage of a typed `decode` object body, you may pass a generic:

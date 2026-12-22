@@ -1,5 +1,4 @@
-import JWT from '../lib';
-import { TokenExpired } from '../lib/errors';
+import JWT, { TokenExpired } from '../lib';
 import { key } from './test-helper';
 
 import { SupportedAlgorithms } from '../types/algorithms';

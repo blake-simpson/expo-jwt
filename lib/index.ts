@@ -30,4 +30,5 @@ const JWT = {
 
 export default JWT;
 
+export * from './errors';
 export * from '../types';
