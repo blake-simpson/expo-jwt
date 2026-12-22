@@ -130,6 +130,9 @@ const bar = JWT.decode<MyType>(token, key);
 The claims `exp`, `nbf`, and `iat` will automatically be verified if the decoded
 payload of the JWT contains any of them.
 
+A token with `exp: 0` counts as expired. If a token should never expire, leave
+`exp` out.
+
 The `iss`, `sub`, and `aud` claims can be verified by passing in the expected
 value to the `decode` options.
 

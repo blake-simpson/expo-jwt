@@ -31,6 +31,14 @@ describe('Claims', () => {
       }).toThrow(new Errors.TokenExpired());
     });
 
+    it('throws if exp is zero', () => {
+      const body = { exp: 0 };
+
+      expect(() => {
+        new Verifier(body, Claims.EXP);
+      }).toThrow(Errors.TokenExpired);
+    });
+
     it('handles time skew correctly', () => {
       const body = { exp: pastTime };
 

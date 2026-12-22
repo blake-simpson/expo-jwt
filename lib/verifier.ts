@@ -12,8 +12,11 @@ const claims = [
   Claims.AUD,
 ];
 
-const parseToNumber = (value?: string | number) =>
-  value ? parseInt(value.toString()) || undefined : undefined;
+const parseToNumber = (value?: string | number) => {
+  const number = parseInt(String(value));
+
+  return isNaN(number) ? undefined : number;
+};
 
 class Verifier {
   body: JWTBody;
@@ -43,7 +46,7 @@ class Verifier {
   verify_exp() {
     const exp = parseToNumber(this.body.exp);
 
-    if (!exp) {
+    if (exp === undefined) {
       return;
     }
 
