@@ -1,4 +1,5 @@
 import JWT from '../lib';
+import { TokenExpired } from '../lib/errors';
 import { key } from './test-helper';
 
 import { SupportedAlgorithms } from '../types/algorithms';
@@ -51,5 +52,13 @@ describe('JWT', () => {
 
     expect(decoded).toEqual(body);
     expect(decoded.url).toEqual(url);
+  });
+
+  it('throws an instance of TokenExpired for an expired token', () => {
+    const token = JWT.encode({ exp: 1 }, key);
+
+    expect(() => {
+      JWT.decode(token, key);
+    }).toThrow(TokenExpired);
   });
 });

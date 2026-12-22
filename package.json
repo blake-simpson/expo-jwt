@@ -23,8 +23,9 @@
   },
   "scripts": {
     "compile": "npx tsc",
-    "build": "rm -rf dist && npm run compile",
-    "prepublish": "npm run sanity && npm run build",
+    "build": "rm -rf dist && npm run compile && node -e \"require('.')\"",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run sanity",
     "sanity": "npm run compile && npm test",
     "test": "npx jest",
     "test:watch": "npx jest --watchAll",
